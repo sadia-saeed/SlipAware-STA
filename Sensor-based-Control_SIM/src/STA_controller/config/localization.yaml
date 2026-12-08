@@ -1,0 +1,45 @@
+# RF2O receives real Gazebo scans; no encoder displacement or truth feedback.
+scan_topic: /scan
+rf2o_scan_topic: /localization/rf2o_scan
+raw_odom_topic: /localization/rf2o_raw
+odom_topic: /localization/lidar_odom
+wheel_odom_topic: /odom
+odom_frame: odom
+base_frame: base_footprint
+scan_frame: base_scan
+rf2o_scan_frame: rf2o_scan
+lidar_update_rate: 10.0  # Simulation assumption; verify actual hardware scan rate.
+scan_timeout: 0.25
+min_valid_beams: 40
+max_translation_speed: 3.0  # Reject impossible pose jumps, not nominal slip.
+max_rotation_speed: 10.0
+tracking_seconds: 15.0  # 2 s before, 10 s forcing, 3 s after; no reference retiming.
+fused_odom_topic: /localization/fused_odom
+imu_topic: /imu
+fusion:
+  # Engineering uncertainty floors, not optimized against Gazebo truth.
+  wheel_stddev: 0.003  # m/s: ~2 encoder quanta at 30 Hz; verify driver/calibration covariance
+  lateral_stddev: 0.003  # m/s: normal rolling constraint; relaxed together with vx on slip
+  lidar_drift_per_meter: 0.01  # relative odometry uncertainty, NOT a pose correction
+  wheel_slip_stddev: 0.5  # m/s: wheel velocity is not a ground velocity during slip
+  lidar_position_stddev: 0.03  # m: 1 cm range noise + registration uncertainty
+  imu_publish_rate: 50.0  # Hz to EKF; raw /imu stays 200 Hz, original stamps retained
+  imu_yaw_stddev: 0.01  # rad: alignment/heading uncertainty floor
+  imu_gyro_stddev: 0.01  # rad/s: bias/vibration uncertainty floor
+  slip_window: 0.4  # s: compare interval motion, not noisy single differences
+  enter_error: 0.06  # m/s
+  exit_error: 0.03
+  min_speed: 0.04
+  max_turn_rate: 0.8  # rad/s: do not classify fast in-place rotation
+  enter_seconds: 0.35
+  clear_seconds: 0.75
+  sensor_timeout: 0.3
+  lidar_grace: 0.5  # s: bounded healthy-wheel prediction; slip + lost LiDAR faults
+  min_scan_fraction: 0.3
+  min_geometry_ratio: 0.02  # smallest/largest planar point-cloud covariance eigenvalue
+  max_lidar_speed: 1.0  # m/s: conservative physical jump bound, includes external motion
+  lidar_imu_rate_tolerance: 0.75  # rad/s: reject angular scan-matching inconsistencies
+  max_lidar_yaw_rate: 4.0
+  recovery_tolerance: 0.05  # m, evaluation only; no controller parameter change
+  recovery_confirmation: 1.0
+rf2o_upstream_commit: b38c68e46387b98845ecbfeb6660292f967a00d3

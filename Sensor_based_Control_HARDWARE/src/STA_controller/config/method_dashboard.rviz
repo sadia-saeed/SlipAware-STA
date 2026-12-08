@@ -1,0 +1,54 @@
+Panels: []
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 16; 25; 35
+    Fixed Frame: odom
+    Frame Rate: 20
+  Displays:
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Method dashboard
+    Enabled: true
+    Namespaces: {}
+    Topic:
+      Value: /sta_visualization/dashboard
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Value: true
+  Enabled: true
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/Select
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Method overview
+      Angle: 0.0
+      Scale: 95.0
+      X: 8.0
+      Y: 4.65
+      Target Frame: <Fixed Frame>
+      Near Clip Distance: 0.01
+      Invert Z Axis: false
+      Enable Stereo Rendering:
+        Value: false
+    Saved: []
+Window Geometry:
+  Width: 1840
+  Height: 1080
+  X: 25
+  Y: 25
+  Hide Left Dock: true
+  Hide Right Dock: true
+  Displays:
+    collapsed: true
+  Views:
+    collapsed: true

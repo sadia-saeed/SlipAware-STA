@@ -1,0 +1,54 @@
+# DUB184 manufacturer data: 10.9 N blowing force, 52.1 m/s max, 13 m3/min.
+# The captured force on this robot is NOT known from the catalogue alone.
+controller_mode: sta
+trajectory_frequency: 0.12  # Legacy 8–52 s force window; hardware-match uses the current speed.
+pose_feedback:
+  mode: wheel_imu  # Native feedback; simulator ground truth is evaluation only.
+blower_model:
+  name: makita_dub184
+  load_model: mesh_jet
+  # Kept for explicit point-load overrides; not used by mesh_jet.
+  assumed_rated_force_fraction: 1.0
+  measured_target_force_n: null
+  nozzle_distance_m: 0.1016  # User's approximate four-inch standoff; no distance law is assumed.
+  trigger_setting: full  # User reported; this does not determine captured target force.
+  aim_geometry_measured: false
+  jet:
+    # Unmeasured engineering assumptions, independent of tracking outcome.
+    # First-hit stock CAD determines interception and centre of pressure.
+    nozzle_diameter_m: 0.080
+    standoff_m: 0.1016
+    spread_half_angle_deg: 7.0
+    air_density_kg_m3: 1.225
+    drag_coefficient: 1.2
+    # Controlled reference aim at audited whole-robot COM height. Explicit
+    # heights (e.g. 0.10 / 0.17 m) retain the overturning sensitivity cases.
+    aim_height_model_m: null
+    aim_lateral_offset_m: 0.0
+    ray_grid: 96
+    angular_samples: 72
+disturbance:
+  start: 8.0
+  duration: 44.0  # Continuous from tracking 8 to 52 s, just before the end ramp.
+  force: 0.0  # mesh_jet: 10.9 N SOURCE momentum; intercepted target force is calculated.
+  direction: [0.0, 1.0, 0.0]  # Assumed fixed world +Y load, pending test geometry.
+  direction_frame: world  # world: stationary aim; body: direction follows the turning robot.
+  torque: [0.0, 0.0, 0.0]
+  # Used only for an explicit point-force override. CAD sets the jet centroid.
+  offset_from_com: [0.05, 0.0, 0.03]
+physical:
+  imu_yaw_noise: 0.0003
+  imu_noise_tau: 0.2
+evaluation:
+  # Capacity assessment: maintaining the band also counts as rejection. A
+  # visibly large excursion is not required to pass this force-load assessment.
+  require_visible_deviation: false
+  require_position_excursion: false
+  position_tolerance: 0.02
+  heading_tolerance: 0.15
+  confirmation_seconds: 0.5
+simulation:
+  ros_domain: 87
+  gazebo_port: 11387
+  real_time_factor: 1.0
+  wrench_hold_seconds: 0.15  # 20 Hz updates overlap through callback jitter; clear ends the load.

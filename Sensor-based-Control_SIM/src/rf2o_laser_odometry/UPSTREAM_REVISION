@@ -1,0 +1,3 @@
+MAPIRlab/rf2o_laser_odometry ros2
+b38c68e46387b98845ecbfeb6660292f967a00d3
+Integration-only node fixes; algorithm source unchanged. See ../../README.md for workspace launch instructions.

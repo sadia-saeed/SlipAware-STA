@@ -1,0 +1,7 @@
+{
+  "measurement_source": "fused estimated trajectory; no independent ground truth",
+  "estimated_tracking_rmse_m": 0.01444328398532625,
+  "estimated_final_position_error_m": 0.02014515015105512,
+  "samples": 2356,
+  "true_tracking_rmse_m": null
+}

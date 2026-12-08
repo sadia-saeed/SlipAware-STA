@@ -1,0 +1,12 @@
+{
+  "reference_completed": true,
+  "controller_reported_success": true,
+  "protocol_completed": true,
+  "physical_tracking_within_tolerance_at_end": true,
+  "sustained_recovery": true,
+  "recovery_status": "recovered_and_within_tolerance_at_end",
+  "zero_command_sent": true,
+  "fault": null,
+  "safety_stop_events": [],
+  "hardware_validated": false
+}

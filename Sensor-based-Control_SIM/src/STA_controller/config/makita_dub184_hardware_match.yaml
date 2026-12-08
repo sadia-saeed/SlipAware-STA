@@ -1,0 +1,57 @@
+# Hardware-matched comparison: native wheel/IMU pose, moving recovery, integer OpenCR command interface.
+# Default is a front blower: backward push in BODY -X. Airflow/traction remain uncalibrated.
+controller_mode: moving_capture
+blower_model:
+  name: makita_dub184
+  load_model: mesh_jet
+  assumed_rated_force_fraction: 1.0
+  measured_target_force_n: null
+  nozzle_distance_m: 0.1016
+  trigger_setting: full
+  aim_geometry_measured: false
+  jet:
+    nozzle_diameter_m: 0.08
+    standoff_m: 0.1016
+    spread_half_angle_deg: 7.0
+    air_density_kg_m3: 1.225
+    drag_coefficient: 1.2
+    aim_height_model_m: null
+    aim_lateral_offset_m: 0.0
+    ray_grid: 96
+    angular_samples: 72
+disturbance:
+  start: 8.0
+  duration: 44.0
+  force: 0.0
+  direction:
+  - -1.0
+  - 0.0
+  - 0.0
+  direction_frame: body
+  torque:
+  - 0.0
+  - 0.0
+  - 0.0
+  offset_from_com:
+  - 0.05
+  - 0.0
+  - 0.03
+  continuous_until_finish: true
+physical:
+  imu_yaw_noise: 0.0003
+  imu_noise_tau: 0.2
+  command_resolution_v: 0.01
+  command_resolution_w: 0.01
+evaluation:
+  require_visible_deviation: false
+  require_position_excursion: false
+  position_tolerance: 0.02
+  heading_tolerance: 0.15
+  confirmation_seconds: 0.5
+simulation:
+  ros_domain: 87
+  gazebo_port: 11387
+  real_time_factor: 1.0
+  wrench_hold_seconds: 0.15
+pose_feedback:
+  mode: wheel_imu

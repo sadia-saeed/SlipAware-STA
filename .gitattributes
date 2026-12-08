@@ -1,0 +1,4 @@
+# Preserve original recorded artifact bytes for the provenance hashes.
+results/**/*.csv -text
+results/**/*.json -text
+*.png binary

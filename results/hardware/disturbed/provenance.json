@@ -1,0 +1,16 @@
+{
+  "source_project": "Sensor_based_Control_HARDWARE",
+  "source_run": "hardware_results/hardware_20261208_171001",
+  "condition": "Completed disturbed run; likely manual blower from user recollection and plotted excursion; force/timing not instrumented",
+  "condition_evidence": "Plot/CSV inspection and user recollection; no recorded blower status",
+  "accuracy_basis": "Fused odometry estimate, no independent ground truth",
+  "original_artifact_sha256": {
+    "tracking.csv": "45160b8435a31a6712c8b3d242ddb7a394b587c2b06036101a4a6b141e928846",
+    "localization.csv": "2c3f33465979e08ccfb87edadbf4bb6dea6bf55f5a9e43a1f85ff3df2573a0ba",
+    "tracking_metrics.json": "d642445b1ddf4e61ca92b94f5227083033acf572bb182eef568a01fcd4a10210",
+    "localization_metrics.json": "0a60383cf98c1f98e2455e4ae3f9c3e124452f217876e51df0599e0a66fe9354",
+    "experiment_status.json": "cb54f677dfdf0043d31a506d8079445ec6a6f99af2b0208118d93335b32081ae",
+    "trajectory_comparison.png": "11a253fe2859152ffd17436827580231087c58b525af900837a19caa0cf40529",
+    "tracking_status.json": "f6070c452c45d66f9d77182bb8eb979e53b866fc4274b032298b23267fb7cd49"
+  }
+}

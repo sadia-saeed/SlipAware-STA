@@ -1,0 +1,2 @@
+# Preserve PDF bytes and avoid treating encoded PDF streams as source text.
+*.pdf binary

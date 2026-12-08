@@ -1,0 +1,244 @@
+{
+  "mode": "fused",
+  "failure": null,
+  "rf2o": {
+    "repository": "https://github.com/MAPIRlab/rf2o_laser_odometry",
+    "branch": "ros2",
+    "commit": "b38c68e46387b98845ecbfeb6660292f967a00d3",
+    "integration_fixes": [
+      "unit initial quaternion",
+      "retry missing TF",
+      "publish only successful estimates"
+    ]
+  },
+  "diagnostics": {
+    "controller_subscriptions": {
+      "/odom": [
+        "sta_localization_compare",
+        "sta_lidar_odometry",
+        "sta_sensor_adapter"
+      ],
+      "/localization/lidar_odom": [
+        "sta_localization_compare",
+        "sta_sensor_adapter"
+      ],
+      "/localization/fused_odom": [
+        "sta_localization_compare",
+        "sta_controller"
+      ]
+    },
+    "force_clear_confirmed": true,
+    "last_command": [
+      0.0,
+      0.0
+    ],
+    "/scan": {
+      "expected_type": "sensor_msgs/msg/LaserScan",
+      "publishers": [
+        [
+          "turtlebot3_laserscan",
+          "sensor_msgs/msg/LaserScan"
+        ]
+      ]
+    },
+    "/localization/lidar_odom": {
+      "expected_type": "nav_msgs/msg/Odometry",
+      "publishers": [
+        [
+          "sta_lidar_odometry",
+          "nav_msgs/msg/Odometry"
+        ]
+      ]
+    }
+  },
+  "gains": {
+    "k11": 0.12,
+    "k12": 0.01,
+    "k21": 0.4,
+    "k22": 0.03
+  },
+  "controller_odom_topic": "/localization/fused_odom",
+  "force": {
+    "enabled": false,
+    "position": [
+      0.0,
+      -1.0,
+      0.1
+    ],
+    "direction": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "force": 0.0,
+    "start": 2.0,
+    "duration": 10.0,
+    "activation_mode": "time_window",
+    "influence_radius": 3.0,
+    "distance_exponent": 0.0,
+    "reference_distance": 1.0,
+    "offset_from_com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "direction_frame": "body",
+    "torque": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "continuous_until_finish": false,
+    "boost_torque": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "boost_duration": 0.0,
+    "load_model": "prescribed_point_force"
+  },
+  "epoch": 35.267,
+  "truth_alignment": "fixed at encoder origin; offline only",
+  "overall": {
+    "samples": 1526,
+    "wheel_localization_rmse_m": 0.0008294453745072417,
+    "lidar_localization_rmse_m": 0.034523609823204945,
+    "true_tracking_rmse_m": 0.022943741317586537,
+    "fused_localization_rmse_m": 0.02178397927719771,
+    "max_true_tracking_error_m": 0.03442937139078053
+  },
+  "phases": {
+    "before": {
+      "samples": 59,
+      "wheel_localization_rmse_m": 0.0007616188030721928,
+      "lidar_localization_rmse_m": 0.02504417960387882,
+      "true_tracking_rmse_m": 0.030721981942985963,
+      "fused_localization_rmse_m": 0.03010073409841242,
+      "max_true_tracking_error_m": 0.0323108523516936
+    },
+    "during": {
+      "samples": 0
+    },
+    "after": {
+      "samples": 0
+    }
+  },
+  "observed_tracking_seconds": 50.867,
+  "full_force_window_observed": true,
+  "wheel_max_localization_error_m": 0.0011768461242157664,
+  "lidar_max_localization_error_m": 0.06506367492542993,
+  "scan_rate_hz": 9.999999999999858,
+  "scan_max_gap_s": 0.10400000000000276,
+  "wheel_rate_hz": 33.33333333333207,
+  "wheel_max_gap_s": 0.060000000000002274,
+  "lidar_rate_hz": 9.999999999999858,
+  "lidar_max_gap_s": 0.10400000000000276,
+  "force_requests_accepted": 0,
+  "force_protocol_valid": true,
+  "full_trajectory_requested": true,
+  "full_period_completion": true,
+  "controller_status": {
+    "samples": 1526,
+    "fault": "",
+    "completed": true,
+    "interrupted": false,
+    "zero_command_sent": true,
+    "phase": "complete",
+    "approach_samples": 962,
+    "tracking_started": true,
+    "disturbance_recovery_enabled": true,
+    "reference_elapsed": 48.3321946706122,
+    "recovery_paused_seconds": 0.5669999999999931,
+    "recovery_events": [
+      {
+        "reason": "finish_alignment",
+        "started_elapsed": 50.333000000000006,
+        "reference_elapsed": 48.3321946706122,
+        "target_pose": [
+          0.4999999999999998,
+          0.5,
+          -6.123233995736766e-17
+        ],
+        "initial_position_error_m": 0.005002310166224936,
+        "initial_heading_error_rad": 0.008859668822277674,
+        "peak_position_error_m": 0.005002310166224936,
+        "peak_heading_error_rad": 0.01115814202861459,
+        "wait_time_seconds": 0.0,
+        "wait_started_elapsed": null,
+        "wait_ended_elapsed": null,
+        "acceptance_position_m": 0.01,
+        "recovered": true,
+        "ended_elapsed": 50.9,
+        "recovery_seconds": 0.5669999999999931,
+        "final_position_error_m": 0.0038906136330375293,
+        "final_heading_error_rad": 0.01115814202861459
+      }
+    ],
+    "hold_on_pose_deviation": false,
+    "rejoin_on_pose_deviation": false,
+    "completed_path_phase": 0.0,
+    "tracking_error_events": [
+      {
+        "reason": "tracking_deviation",
+        "started_elapsed": 32.267,
+        "reference_elapsed": 31.267000000000003,
+        "reference_held": false,
+        "wait_time_seconds": 0.0,
+        "recovered": true,
+        "feedback_paused_seconds": 0.0,
+        "initial_position_error_m": 0.01500677863253623,
+        "initial_heading_error_rad": 0.008559067903971762,
+        "peak_position_error_m": 0.017095232301298786,
+        "peak_heading_error_rad": 0.046838110641976176,
+        "first_entry_elapsed": 38.601000000000006,
+        "first_entry_seconds": 6.334000000000003,
+        "ended_elapsed": 40.66700000000001,
+        "reference_elapsed_end": 39.66700000000001,
+        "recovery_seconds": 8.400000000000006,
+        "final_position_error_m": 0.004294606415054424,
+        "final_heading_error_rad": 0.012319784568822543
+      }
+    ],
+    "path_recovery_metrics": {
+      "detected": 0,
+      "recovered": 0,
+      "unrecovered": 0,
+      "mean_recovery_seconds": null,
+      "max_recovery_seconds": null,
+      "acceptance_position_m": 0.005,
+      "acceptance_heading_rad": 0.05,
+      "confirmation_seconds": 0.5
+    },
+    "timed_disturbance_enabled": false,
+    "timed_disturbance_fired": false,
+    "pose_feedback": "/localization/fused_odom",
+    "odometry_gap_recovery_enabled": false,
+    "feedback_holds": [],
+    "feedback_paused_seconds": 0.0
+  },
+  "configured_reference_period_s": 48.3321946706122,
+  "reference_elapsed_s": 48.3321946706122,
+  "final_position_error_m": 0.029526457253258535,
+  "maximum_true_tracking_error_m": 0.03442937139078053,
+  "localization_failure_count": 0,
+  "safety_stop_events": [],
+  "success": true,
+  "recovery": {
+    "actual_deviation": false,
+    "tolerance_m": 0.05,
+    "confirmation_seconds": 1.0,
+    "seconds_after_force": null,
+    "status": "no_significant_deviation"
+  },
+  "finish_alignment_seconds": 0.5669999999999931,
+  "overall_includes_finish_alignment": true,
+  "command_saturation_fraction": 0.0,
+  "reference_advances_during_force": true,
+  "command_rate_limit_fraction": 0.23132372214941022,
+  "slip_active_samples": 0,
+  "slip_switches": 0,
+  "wheel_covariance_range": [
+    9e-06,
+    9e-06
+  ]
+}

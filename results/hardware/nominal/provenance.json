@@ -1,0 +1,16 @@
+{
+  "source_project": "Sensor_based_Control_HARDWARE",
+  "source_run": "hardware_results/hardware_20261208_170128",
+  "condition": "Nominal-like completed run, selected by smooth estimated trajectory; blower state not instrumented",
+  "condition_evidence": "Plot/CSV inspection and user recollection; no recorded blower status",
+  "accuracy_basis": "Fused odometry estimate, no independent ground truth",
+  "original_artifact_sha256": {
+    "tracking.csv": "3c3722c18239725dbd01bb5fdc164a4f54c9d08bd7a1306fb303b480517d4916",
+    "localization.csv": "93fb2f7b8f6b3544804eeacfbe8988d54a8e385f62348093a074ec5c19844fa9",
+    "tracking_metrics.json": "47b1003625f07ba3e12f610722740b8eb277e3889648eccce59d952dfefa98c5",
+    "localization_metrics.json": "20b130b8ab3ec7c10ec38a9885c676f0fbba49857662dc213485ed8bafa29d24",
+    "experiment_status.json": "cb54f677dfdf0043d31a506d8079445ec6a6f99af2b0208118d93335b32081ae",
+    "trajectory_comparison.png": "2df6c3a8471bb9da95d37c9156b0dab2ee40dfe581efaa7a5f7813603bf79efd",
+    "tracking_status.json": "d634e29117d9bf2f9d5f474c2c1b99ac13c8302c56700a390c21ba14b20e7640"
+  }
+}

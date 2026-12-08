@@ -1,0 +1,24 @@
+# Campaign-only assumptions; existing working YAML files remain unchanged.
+simulation:
+  real_time_factor: 4.0  # Same 1 ms physics step; qualified by a separate short pilot.
+nominal:
+  odometry_mode: wheel_imu
+  imu_enabled: true
+  imu_noise_tau: 0.15  # s; stationary OU orientation error, replacing IID AHRS jitter
+  imu_yaw_bias: 0.0  # rad; absolute constant orientation offset, cancels at encoder zero
+  imu_yaw_drift_rate: 0.0  # rad/s; residual AHRS yaw drift, distinct from raw gyro bias
+  imu_gyro_bias: 0.0  # rad/s; raw rate measurement only, not integrated a second time
+  imu_latency: 0.0  # s; measurement timestamp preserved
+  imu_drop_probability: 0.0
+  imu_dropout_start: 1000000.0  # seconds from first sensor measurement
+  imu_dropout_duration: 0.0
+imu_uncertainty:
+  # New uncalibrated hardware priors; all existing mechanical ranges are reused.
+  imu_yaw_noise: [0.003, 0.01]  # rad stationary RMS, about 0.17–0.57 degrees
+  imu_noise_tau: [0.1, 0.5]  # s
+  imu_yaw_bias: [-0.1, 0.1]  # rad, about +/-5.7 degrees absolute alignment offset
+  imu_yaw_drift_rate: [-0.001, 0.001]  # rad/s, up to about 3.4 degrees/minute
+  imu_gyro_bias: [-0.002, 0.002]  # rad/s, measured but not used by orientation-based odometry
+  imu_latency: [0.0, 0.04]  # s
+  imu_drop_probability: [0.0, 0.03]  # independent sensor packet loss
+random_seeds: [3300, 3301, 3302, 3303, 3304, 3305, 3306, 3307]

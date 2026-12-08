@@ -1,0 +1,24 @@
+{
+  "measurement_source": "Gazebo truth, offline only",
+  "units": "m",
+  "overall": {
+    "wheel_localization_rmse_m": 0.0008294453745072417,
+    "lidar_localization_rmse_m": 0.034523609823204945,
+    "fused_localization_rmse_m": 0.02178397927719771
+  },
+  "phases": {
+    "before": {
+      "samples": 59,
+      "wheel_localization_rmse_m": 0.0007616188030721928,
+      "lidar_localization_rmse_m": 0.02504417960387882,
+      "fused_localization_rmse_m": 0.03010073409841242
+    },
+    "during": {
+      "samples": 0
+    },
+    "after": {
+      "samples": 0
+    }
+  },
+  "failure_count": 0
+}

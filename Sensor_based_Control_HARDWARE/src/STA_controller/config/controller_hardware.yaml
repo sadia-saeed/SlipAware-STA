@@ -1,0 +1,95 @@
+# Fused wheel/IMU/LiDAR odometry: acquire the fixed start, then run STA tracking.
+sta_controller:
+  ros__parameters:
+    use_sim_time: false
+    control_frequency: 30.0
+    odom_topic: /localization/fused_odom
+    cmd_vel_topic: /cmd_vel
+    command_type: twist
+    check_robot_connection: false
+    go_to_start: true
+    # ~0.7 m approach from odom origin, with visible initial/final heading turns.
+    start_x: 0.5
+    start_y: 0.5
+    start_yaw: 0.0
+    start_position_tolerance: 0.005
+    # Accept within ~2.9 degrees, then confirm at rest before tracking.
+    start_yaw_tolerance: 0.05
+    approach_max_linear_velocity: 0.08
+    # OpenCR truncates commands to integer cm/s; avoid a sub-0.01 m/s stall.
+    approach_min_linear_velocity: 0.015
+    # Latest alignment stalled around 0.14 rad/s; use a bounded turning floor.
+    approach_min_angular_velocity: 0.25
+    approach_max_angular_velocity: 0.5
+    approach_position_gain: 0.6
+    approach_yaw_gain: 1.5
+    # Initial approach only: 0.12 m/s, 0.75 rad/s; hardware slew limits still apply.
+    # Recovery retains the unscaled limits above; platform acceleration caps apply.
+    start_approach_speed_scale: 1.5
+    approach_settle_time: 0.5
+    approach_timeout: 180.0
+    # Enable with sta_hardware.launch.py blower_test:=true for a manual blower.
+    disturbance_recovery: false
+    # Blower: capture only the untravelled forward part of the curve.
+    hold_on_pose_deviation: false
+    rejoin_on_pose_deviation: true
+    rejoin_max_linear_velocity: 0.15
+    rejoin_max_angular_velocity: 0.8
+    # First recovery target starts approximately 3 cm ahead of prior progress.
+    rejoin_forward_distance: 0.03
+    # Above the latest run's baseline peaks (~9 mm and 0.11 rad).
+    recovery_position_trigger: 0.015
+    recovery_heading_trigger: 0.15
+    recovery_position_tolerance: 0.005
+    # Final stopping only: avoid a turn-back loop for a 5–10 mm endpoint overshoot.
+    finish_position_tolerance: 0.01
+    recovery_heading_tolerance: 0.05
+    # Confirm path distance and heading while moving; no stopped blower wait.
+    recovery_wait_time: 0.0
+    recovery_settle_time: 0.5
+    recovery_timeout: 45.0
+    # Explicit opt-in real command disturbance; uses the same motion limits.
+    timed_disturbance: false
+    timed_disturbance_start: 40.0
+    timed_disturbance_end: 42.0
+    timed_disturbance_linear_velocity: 0.05
+    timed_disturbance_angular_velocity: 0.4
+    # blower_test: smooth speed ramp at both ends of the original figure-eight.
+    trajectory_ramp_time: 2.0
+    # Gentler restart after a held-pose return; reduces motor-lag retriggers.
+    recovery_restart_ramp_time: 6.0
+    # blower_test:=true enables a zero-command wait for brief odometry gaps.
+    resume_after_odom_gap: false
+    odom_gap_timeout: 2.0
+    odom_resume_samples: 3
+    odom_frame: odom
+    base_frame: base_footprint
+    odom_timeout: 0.25
+    # Bounded PC/onboard clock skew; the recorded 25 ms lead exceeds 20 ms.
+    odom_future_tolerance: 0.05
+    wall_timeout: 0.5
+    max_control_dt: 0.1
+    startup_timeout: 30.0
+    delta1: 0.9
+    delta2: 3.0
+    k11: 0.12
+    k12: 0.01
+    k21: 0.4
+    k22: 0.03
+    trajectory_amplitude_x: 0.5
+    trajectory_amplitude_y: 0.5
+    # 8.3% faster than 0.12; planned peak speed ~0.145 m/s, retaining correction headroom.
+    trajectory_frequency: 0.13
+    experiment_duration: 0.0
+    max_linear_velocity: 0.18
+    max_angular_velocity: 1.2
+    wheel_separation: 0.16
+    max_wheel_speed: 0.20
+    max_linear_acceleration: 0.15
+    max_angular_acceleration: 1.0
+    enable_logging: true
+    auto_export_results: true
+    output_directory: hardware_results
+    publish_paths: true
+    path_frequency: 5.0
+    path_max_poses: 2000

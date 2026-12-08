@@ -1,0 +1,31 @@
+# Generated ROS workspaces and local logs
+**/build/
+**/install/
+**/log/
+**/backups/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+*.py[cod]
+# New experiment output stays local. Only root results/ contains curated evidence.
+/Sensor-based-Control_SIM/results/
+/Sensor-based-Control_SIM/hardware_results/
+/Sensor_based_Control_HARDWARE/results/
+/Sensor_based_Control_HARDWARE/hardware_results/
+# Local tooling, dependency overlays and recordings
+.sta_hardware_deps/
+.venv/
+.vscode/
+.idea/
+.DS_Store
+*.zip
+*.bag
+*.db3
+*.mcap
+*.log
+.codex/
+.agents/
+.aws/
+.env
+*.pem
+*.key

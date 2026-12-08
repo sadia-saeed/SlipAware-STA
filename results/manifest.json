@@ -1,0 +1,77 @@
+{
+  "selection_policy": "Exactly one completed nominal-like and one completed disturbed run per environment. Curated examples, not aggregate robustness statistics. Hardware condition labels are inferred, not force telemetry.",
+  "runs": [
+    {
+      "path": "results/simulation/nominal",
+      "source_project": "Sensor-based-Control_SIM",
+      "source_run": "results/final_frozen/nominal",
+      "condition": "No blower; recorded simulation configuration",
+      "condition_evidence": "Recorded simulation metadata",
+      "accuracy_basis": "Gazebo ground truth for offline metrics",
+      "original_artifact_sha256": {
+        "tracking.csv": "dbbb29252bfaa784055ab8cbbc15c48ff3b281daa52488138e8d325cbef73c1f",
+        "localization.csv": "8bc5ca51d89c2d68edb070d4ebae44abb18142bdbc9738640371620e97fe44c2",
+        "tracking_metrics.json": "069da5af028ca20ebb1a56420991e4178a60b28f4f21e1333f98338d91b0bf30",
+        "localization_metrics.json": "8cb81f06552dbe2a2bfdedceabf841485e8acd598861695291228ff7ccfc554d",
+        "experiment_status.json": "dd5693f27f191301ac398a7a5677033d98231d3d3e4205f5588717d49c451435",
+        "trajectory_comparison.png": "84a266fde0ae5ead450f58eb60f3b23a2a8007c11dfa1a7beb603721a77652f8",
+        "metrics.json": "9d5ad29c6a139d84b137c0c09c033a73619991c23cba5cebf0f4f1d2420be6e9",
+        "localization_errors.png": "57dfd7ac45edb24046d17fcb4405ac6a5bb22003531df8c1f065b258cfbbd694",
+        "velocity_slip.png": "f1023129445b86eba82ab3ed2b007f3148c4ca20dcfb084a7909592db3515e01"
+      }
+    },
+    {
+      "path": "results/simulation/blower",
+      "source_project": "Sensor-based-Control_SIM",
+      "source_run": "results/final_frozen/runs/blower_20261206T181446_289873Z",
+      "condition": "3.2 N body -X, COM, tracking seconds 2\u201312; recorded simulation configuration",
+      "condition_evidence": "Recorded simulation metadata",
+      "accuracy_basis": "Gazebo ground truth for offline metrics",
+      "original_artifact_sha256": {
+        "tracking.csv": "85770fd14696c3e4a5c8cf370db80b1f0aba79b1436a51133d488d9713e03b2b",
+        "localization.csv": "82930c37301de50384840c5afed450b460a8d5562f052db8823e7ac5860d78a3",
+        "tracking_metrics.json": "25ca0de5dd50eb157fdd1eb26ae86e9d89ee173e1cf59385992005ce69d43885",
+        "localization_metrics.json": "758d6287316a5e911ff104a0bf51db4dce9fd6890fef05f288657bcd4e3f2d84",
+        "experiment_status.json": "826663705ead1afced8bd32da4a218994c887d2be1675e939e2807c9986df37a",
+        "trajectory_comparison.png": "70ee4c567855b37e9ed8a57de139c8e314f5cd87c6420a939f97d01d91a2fbb1",
+        "metrics.json": "afc3071a9e3a97d1d1d8495e4dd347574745844363c3cce37deac461e8995cac",
+        "localization_errors.png": "cab53faa14c7f0ea1c5dd2b66c8ed802d18748d87aa1025cfe073d8267280729",
+        "velocity_slip.png": "771b922c4cd8c18e02988c63e5866f227bca42d4ef27c09b4373620238d7cca0"
+      }
+    },
+    {
+      "path": "results/hardware/nominal",
+      "source_project": "Sensor_based_Control_HARDWARE",
+      "source_run": "hardware_results/hardware_20261208_170128",
+      "condition": "Nominal-like completed run, selected by smooth estimated trajectory; blower state not instrumented",
+      "condition_evidence": "Plot/CSV inspection and user recollection; no recorded blower status",
+      "accuracy_basis": "Fused odometry estimate, no independent ground truth",
+      "original_artifact_sha256": {
+        "tracking.csv": "3c3722c18239725dbd01bb5fdc164a4f54c9d08bd7a1306fb303b480517d4916",
+        "localization.csv": "93fb2f7b8f6b3544804eeacfbe8988d54a8e385f62348093a074ec5c19844fa9",
+        "tracking_metrics.json": "47b1003625f07ba3e12f610722740b8eb277e3889648eccce59d952dfefa98c5",
+        "localization_metrics.json": "20b130b8ab3ec7c10ec38a9885c676f0fbba49857662dc213485ed8bafa29d24",
+        "experiment_status.json": "cb54f677dfdf0043d31a506d8079445ec6a6f99af2b0208118d93335b32081ae",
+        "trajectory_comparison.png": "2df6c3a8471bb9da95d37c9156b0dab2ee40dfe581efaa7a5f7813603bf79efd",
+        "tracking_status.json": "d634e29117d9bf2f9d5f474c2c1b99ac13c8302c56700a390c21ba14b20e7640"
+      }
+    },
+    {
+      "path": "results/hardware/disturbed",
+      "source_project": "Sensor_based_Control_HARDWARE",
+      "source_run": "hardware_results/hardware_20261208_171001",
+      "condition": "Completed disturbed run; likely manual blower from user recollection and plotted excursion; force/timing not instrumented",
+      "condition_evidence": "Plot/CSV inspection and user recollection; no recorded blower status",
+      "accuracy_basis": "Fused odometry estimate, no independent ground truth",
+      "original_artifact_sha256": {
+        "tracking.csv": "45160b8435a31a6712c8b3d242ddb7a394b587c2b06036101a4a6b141e928846",
+        "localization.csv": "2c3f33465979e08ccfb87edadbf4bb6dea6bf55f5a9e43a1f85ff3df2573a0ba",
+        "tracking_metrics.json": "d642445b1ddf4e61ca92b94f5227083033acf572bb182eef568a01fcd4a10210",
+        "localization_metrics.json": "0a60383cf98c1f98e2455e4ae3f9c3e124452f217876e51df0599e0a66fe9354",
+        "experiment_status.json": "cb54f677dfdf0043d31a506d8079445ec6a6f99af2b0208118d93335b32081ae",
+        "trajectory_comparison.png": "11a253fe2859152ffd17436827580231087c58b525af900837a19caa0cf40529",
+        "tracking_status.json": "f6070c452c45d66f9d77182bb8eb979e53b866fc4274b032298b23267fb7cd49"
+      }
+    }
+  ]
+}

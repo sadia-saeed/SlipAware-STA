@@ -1,0 +1,39 @@
+# DUB184 manufacturer data: 10.9 N blowing force, 52.1 m/s max, 13 m3/min.
+# The captured force on this robot is NOT known from the catalogue alone.
+controller_mode: sta
+trajectory_frequency: 0.12  # Preserve the original 8–52 s force-window experiment.
+blower_model:
+  name: makita_dub184
+  load_model: rated_point_force
+  # Sensitivity assumption only: this is NOT a trigger setting or distance law.
+  assumed_rated_force_fraction: 1.0  # Full rated-load stress test: 10.9 N, not a calibrated target force.
+  measured_target_force_n: null
+  nozzle_distance_m: 0.1016  # User's approximate four-inch standoff; no distance law is assumed.
+  trigger_setting: full  # User reported; this does not determine captured target force.
+  aim_geometry_measured: false
+disturbance:
+  start: 8.0
+  duration: 44.0  # Continuous from tracking 8 to 52 s, just before the end ramp.
+  force: 0.0  # Derived from the rating fraction or measured_target_force_n.
+  direction: [0.0, 1.0, 0.0]  # Assumed fixed world +Y load, pending test geometry.
+  direction_frame: world  # world: stationary aim; body: direction follows the turning robot.
+  torque: [0.0, 0.0, 0.0]
+  # Assumed body-frame point relative to COM: 5 cm forward, 3 cm above COM.
+  # This is NOT a measurement of where the real blower hits the robot.
+  offset_from_com: [0.05, 0.0, 0.03]
+physical:
+  imu_yaw_noise: 0.0003
+  imu_noise_tau: 0.2
+evaluation:
+  # Capacity assessment: maintaining the band also counts as rejection. A
+  # visibly large excursion is not required to pass this force-load assessment.
+  require_visible_deviation: false
+  require_position_excursion: false
+  position_tolerance: 0.02
+  heading_tolerance: 0.15
+  confirmation_seconds: 0.5
+simulation:
+  ros_domain: 87
+  gazebo_port: 11387
+  real_time_factor: 1.0
+  wrench_hold_seconds: 0.15  # 20 Hz updates overlap through callback jitter; clear ends the load.

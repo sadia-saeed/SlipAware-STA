@@ -1,0 +1,36 @@
+# Selected using saved Gazebo training and held-out results; no LMI certificate.
+# Baseline controller.yaml and controller_baseline.yaml remain unchanged.
+sta_controller:
+  ros__parameters:
+    use_sim_time: true
+    control_frequency: 30.0
+    odom_topic: /odom
+    cmd_vel_topic: /cmd_vel
+    command_type: auto
+    odom_frame: odom
+    base_frame: base_footprint
+    odom_timeout: 0.25
+    wall_timeout: 1.0
+    max_control_dt: 0.1
+    startup_timeout: 30.0
+    delta1: 0.9
+    delta2: 3.0
+    k11: 0.12
+    k12: 0.01
+    k21: 0.4
+    k22: 0.03
+    trajectory_amplitude_x: 0.5
+    trajectory_amplitude_y: 0.5
+    trajectory_frequency: 0.08
+    experiment_duration: 0.0
+    max_linear_velocity: 0.22
+    max_angular_velocity: 2.84
+    wheel_separation: 0.16
+    max_wheel_speed: 0.22
+    max_linear_acceleration: 0.2
+    max_angular_acceleration: 1.0
+    enable_logging: true
+    output_directory: ~/.ros/sta_controller
+    publish_paths: true
+    path_frequency: 5.0
+    path_max_poses: 2000

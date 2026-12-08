@@ -1,0 +1,5 @@
+gazebo:
+  ros__parameters:
+    # Existing world physics steps at 1 kHz. Publish its clock at that rate so
+    # the controller timer is not driven by Gazebo's default 10 Hz clock.
+    publish_rate: 1000.0

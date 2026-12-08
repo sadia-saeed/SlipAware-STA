@@ -1,0 +1,31 @@
+# ROS and Python generated files
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Local experiment data and exports
+hardware_results/
+results/
+plots/
+videos/
+backups/
+*.pdf
+# Explicit project documentation requested for publication.
+!docs/Project_Methodology_and_Evaluation.pdf
+*.mp4
+*.db3
+*.mcap
+PHASE*_HANDOFF.md
+TRANSFER_MANIFEST.json
+TEAMMATE_CODEX_SETUP_PROMPT.txt
+
+# Local agent and account configuration
+.codex/
+.agents/
+.aws/
+.env

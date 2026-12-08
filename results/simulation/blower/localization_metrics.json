@@ -1,0 +1,30 @@
+{
+  "measurement_source": "Gazebo truth, offline only",
+  "units": "m",
+  "overall": {
+    "wheel_localization_rmse_m": 0.32115085838240837,
+    "lidar_localization_rmse_m": 0.03194591194395796,
+    "fused_localization_rmse_m": 0.02435168338333583
+  },
+  "phases": {
+    "before": {
+      "samples": 59,
+      "wheel_localization_rmse_m": 0.00039251694613262,
+      "lidar_localization_rmse_m": 0.027958877436040405,
+      "fused_localization_rmse_m": 0.03295250846412902
+    },
+    "during": {
+      "samples": 300,
+      "wheel_localization_rmse_m": 0.28491189655683485,
+      "lidar_localization_rmse_m": 0.010546173741870137,
+      "fused_localization_rmse_m": 0.029648643941791026
+    },
+    "after": {
+      "samples": 1168,
+      "wheel_localization_rmse_m": 0.3376224887103667,
+      "lidar_localization_rmse_m": 0.03558320108212586,
+      "fused_localization_rmse_m": 0.02224049395119999
+    }
+  },
+  "failure_count": 0
+}

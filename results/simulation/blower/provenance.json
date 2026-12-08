@@ -1,0 +1,18 @@
+{
+  "source_project": "Sensor-based-Control_SIM",
+  "source_run": "results/final_frozen/runs/blower_20261206T181446_289873Z",
+  "condition": "3.2 N body -X, COM, tracking seconds 2\u201312; recorded simulation configuration",
+  "condition_evidence": "Recorded simulation metadata",
+  "accuracy_basis": "Gazebo ground truth for offline metrics",
+  "original_artifact_sha256": {
+    "tracking.csv": "85770fd14696c3e4a5c8cf370db80b1f0aba79b1436a51133d488d9713e03b2b",
+    "localization.csv": "82930c37301de50384840c5afed450b460a8d5562f052db8823e7ac5860d78a3",
+    "tracking_metrics.json": "25ca0de5dd50eb157fdd1eb26ae86e9d89ee173e1cf59385992005ce69d43885",
+    "localization_metrics.json": "758d6287316a5e911ff104a0bf51db4dce9fd6890fef05f288657bcd4e3f2d84",
+    "experiment_status.json": "826663705ead1afced8bd32da4a218994c887d2be1675e939e2807c9986df37a",
+    "trajectory_comparison.png": "70ee4c567855b37e9ed8a57de139c8e314f5cd87c6420a939f97d01d91a2fbb1",
+    "metrics.json": "afc3071a9e3a97d1d1d8495e4dd347574745844363c3cce37deac461e8995cac",
+    "localization_errors.png": "cab53faa14c7f0ea1c5dd2b66c8ed802d18748d87aa1025cfe073d8267280729",
+    "velocity_slip.png": "771b922c4cd8c18e02988c63e5866f227bca42d4ef27c09b4373620238d7cca0"
+  }
+}

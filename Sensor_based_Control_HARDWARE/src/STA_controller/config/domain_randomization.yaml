@@ -1,0 +1,87 @@
+# These are explicit engineering priors, NOT hardware measurements.
+simulation:
+  duration: 78.53981633974483
+  real_time_factor: 2.0
+  warmup: 1.5
+  physics_seed: 24680
+  ros_domain: 86
+  gazebo_port: 11386
+  constraint_cfm: 0.000000001
+  contact_surface_layer: 0.00005
+  solver_type: world  # Direct ODE solve: quick-step produced spurious steady rolling slip.
+nominal:
+  mass_scale: 1.0
+  radius_scale: 1.0
+  separation_scale: 1.0
+  friction: 0.8
+  slip1: 0.0001
+  slip2: 0.0001
+  contact_kd: 30.0
+  contact_min_depth: 0.00005
+  wheel_axis_roll: -1.5707963267948966
+  wheel_torque: 0.15
+  wheel_acceleration: 1.0
+  motor_tau_v: 0.08
+  motor_tau_w: 0.10
+  command_latency: 0.02
+  command_resolution_v: 0.0  # m/s; hardware-matched trials select native 0.01.
+  command_resolution_w: 0.0  # rad/s; hardware-matched trials select native 0.01.
+  odometry_delay: 0.02
+  encoder_increment_noise: 0.0
+  encoder_left_scale: 1.0
+  encoder_right_scale: 1.0
+  encoder_ticks: 4096
+  initial_yaw: 0.0
+  revised_inertia: true
+  controller_feedback: encoder
+  odometry_mode: wheel_only
+  imu_enabled: false
+  lidar_enabled: false
+  lidar_update_rate: 5.0
+  lidar_noise_stddev: 0.01
+  imu_yaw_noise: 0.003  # rad, assumed orientation uncertainty, injected at sensor interface
+  imu_noise_tau: 0.0  # s; zero preserves historical independent samples
+  imu_gyro_noise: 0.0002  # rad/s, inherited installed sensor prior
+  blower:
+    enabled: false
+    position: [0.0, -1.0, 0.1]
+    direction: [0.0, 1.0, 0.0]
+    force: 0.0
+    start: 20.0
+    duration: 5.0
+    activation_mode: time_window
+    influence_radius: 3.0
+    distance_exponent: 0.0
+    reference_distance: 1.0
+    offset_from_com: [0.0, 0.0, 0.03]
+robot_uncertainty:
+  mass_scale: {enabled: true, range: [0.85, 1.15], unit: multiplier}
+  radius_scale: {enabled: true, range: [0.97, 1.03], unit: multiplier}
+  separation_scale: {enabled: true, range: [0.95, 1.05], unit: multiplier}
+  friction: {enabled: true, range: [0.35, 1.0], unit: dimensionless}
+  slip1: {enabled: true, range: [0.0001, 0.004], unit: 'm/(N s)'}
+  slip2: {enabled: true, range: [0.0001, 0.008], unit: 'm/(N s)'}
+  contact_kd: {enabled: true, range: [15.0, 60.0], unit: 'N s/m'}
+  wheel_torque: {enabled: true, range: [0.08, 0.25], unit: 'N m per wheel'}
+  motor_tau_v: {enabled: true, range: [0.04, 0.18], unit: s}
+  motor_tau_w: {enabled: true, range: [0.05, 0.22], unit: s}
+  command_latency: {enabled: true, range: [0.0, 0.08], unit: s}
+  odometry_delay: {enabled: true, range: [0.0, 0.10], unit: s}
+  encoder_increment_noise: {enabled: true, range: [0.0, 0.0015], unit: 'rad per encoder increment'}
+  encoder_left_scale: {enabled: true, range: [0.998, 1.002], unit: multiplier}
+  encoder_right_scale: {enabled: true, range: [0.998, 1.002], unit: multiplier}
+optimization:
+  seed: 314159
+  candidates: 5
+  train_ids: [nominal, slow_motor, command_latency, combined]
+  # Validation seeds are disjoint from domain-randomization/training seeds.
+  validation_seeds: [92001, 92002, 92003]
+  gain_bounds:
+    k11: [0.06, 0.20]
+    k12: [0.003, 0.025]
+    k21: [0.18, 0.60]
+    k22: [0.008, 0.060]
+  objective:
+    normalizers: {position: 0.10, heading: 0.20, oscillation_rate: 1.0}
+    weights: {position: 1.0, heading: 0.25, oscillation: 0.10, saturation: 0.50, rate_limiting: 0.05, failure: 100.0}
+    worst_case_fraction: 0.5

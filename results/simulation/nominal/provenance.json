@@ -1,0 +1,18 @@
+{
+  "source_project": "Sensor-based-Control_SIM",
+  "source_run": "results/final_frozen/nominal",
+  "condition": "No blower; recorded simulation configuration",
+  "condition_evidence": "Recorded simulation metadata",
+  "accuracy_basis": "Gazebo ground truth for offline metrics",
+  "original_artifact_sha256": {
+    "tracking.csv": "dbbb29252bfaa784055ab8cbbc15c48ff3b281daa52488138e8d325cbef73c1f",
+    "localization.csv": "8bc5ca51d89c2d68edb070d4ebae44abb18142bdbc9738640371620e97fe44c2",
+    "tracking_metrics.json": "069da5af028ca20ebb1a56420991e4178a60b28f4f21e1333f98338d91b0bf30",
+    "localization_metrics.json": "8cb81f06552dbe2a2bfdedceabf841485e8acd598861695291228ff7ccfc554d",
+    "experiment_status.json": "dd5693f27f191301ac398a7a5677033d98231d3d3e4205f5588717d49c451435",
+    "trajectory_comparison.png": "84a266fde0ae5ead450f58eb60f3b23a2a8007c11dfa1a7beb603721a77652f8",
+    "metrics.json": "9d5ad29c6a139d84b137c0c09c033a73619991c23cba5cebf0f4f1d2420be6e9",
+    "localization_errors.png": "57dfd7ac45edb24046d17fcb4405ac6a5bb22003531df8c1f065b258cfbbd694",
+    "velocity_slip.png": "f1023129445b86eba82ab3ed2b007f3148c4ca20dcfb084a7909592db3515e01"
+  }
+}

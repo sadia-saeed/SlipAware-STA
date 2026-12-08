@@ -1,0 +1,32 @@
+{
+  "final_position_error_m": 0.031184846925011816,
+  "maximum_true_tracking_error_m": 0.1974881388750341,
+  "command_saturation_fraction": 0.0,
+  "command_rate_limit_fraction": 0.29731499672560574,
+  "recovery": {
+    "actual_deviation": true,
+    "tolerance_m": 0.05,
+    "confirmation_seconds": 1.0,
+    "seconds_after_force": 0.0,
+    "status": "recovered_and_within_tolerance_at_end"
+  },
+  "measurement_source": "Gazebo truth, offline only",
+  "true_tracking_rmse_m": 0.05422357953342177,
+  "phases": {
+    "before": {
+      "samples": 59,
+      "true_tracking_rmse_m": 0.037849351966938755,
+      "max_true_tracking_error_m": 0.04238187305842213
+    },
+    "during": {
+      "samples": 300,
+      "true_tracking_rmse_m": 0.11380653228612121,
+      "max_true_tracking_error_m": 0.1974881388750341
+    },
+    "after": {
+      "samples": 1168,
+      "true_tracking_rmse_m": 0.021091376199844535,
+      "max_true_tracking_error_m": 0.03788430452528452
+    }
+  }
+}

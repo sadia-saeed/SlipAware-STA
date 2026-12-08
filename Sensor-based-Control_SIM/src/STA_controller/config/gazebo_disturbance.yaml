@@ -1,0 +1,29 @@
+# Simulation only. The hardware STA gains are reused without a capture-mode switch.
+# An external wrench is applied by Gazebo, never by changing robot pose/reference.
+controller_mode: sta
+trajectory_frequency: 0.12  # Preserve the original finite force-window experiment.
+disturbance:
+  start: 8.0
+  duration: 32.0
+  force: 0.0
+  direction: [0.0, 1.0, 0.0]
+  torque: [0.0, 0.0, 0.30]
+  # Tracking 8.0–8.35 s: total yaw torque 0.55 N m; then 0.30 N m until 40 s.
+  boost_torque: [0.0, 0.0, 0.25]
+  boost_duration: 0.35
+  offset_from_com: [0.0, 0.0, 0.0]
+physical:
+  # Explicit simulation assumptions for filtered AHRS orientation. Independent
+  # white yaw noise at 200 Hz otherwise differentiates into a false moving state.
+  imu_yaw_noise: 0.0003
+  imu_noise_tau: 0.2
+evaluation:
+  require_position_excursion: true
+  departure_position_threshold: 0.01
+  position_tolerance: 0.005
+  heading_tolerance: 0.05
+  confirmation_seconds: 0.5
+simulation:
+  ros_domain: 87
+  gazebo_port: 11387
+  real_time_factor: 1.0

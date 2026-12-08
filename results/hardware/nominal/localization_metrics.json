@@ -1,0 +1,7 @@
+{
+  "accuracy_measured": false,
+  "ground_truth_available": false,
+  "source": "/localization/fused_odom",
+  "max_odom_age_s": 0.06597781181335449,
+  "localization_rmse_m": null
+}

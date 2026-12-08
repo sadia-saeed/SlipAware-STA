@@ -1,0 +1,9 @@
+{
+  "run": {
+    "completed": true,
+    "fault": "",
+    "zero_commands_sent": true,
+    "physical_stopping_independently_verified": false,
+    "receiver_failure_zero_delivery_not_guaranteed": true
+  }
+}
