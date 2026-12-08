@@ -4,8 +4,6 @@
 
 A TurtleBot3 Burger research project for **figure-eight trajectory tracking under external disturbances**. The original STA controller follows the reference path, while a slip-aware localization pipeline helps it retain useful position feedback when wheel encoders become unreliable.
 
-> **Research prototype — not a certified robot safety system.** The results below are selected completed experiments, not evidence of guaranteed performance across all surfaces, forces, environments, or sensor failures.
-
 ## System overview
 
 ```mermaid
