@@ -96,6 +96,10 @@ The blower experiment used an **uncalibrated equivalent 3.2 N** force at the rob
 | No blower | 3.2 N blower |
 |---|---|
 | ![Simulation without blower](results/simulation/nominal/trajectory_comparison.png) | ![Simulation with blower](results/simulation/blower/trajectory_comparison.png) |
+| [Watch without blower — MP4, 69 s](results/simulation/nominal/without_blower_sim.mp4) | [Watch with blower — MP4, 69 s](results/simulation/blower/with_blower_sim.mp4) |
+
+These recordings demonstrate the two simulation conditions. Reported errors
+come from the saved CSV runs.
 
 **Plot legend:** dashed white = desired path · green = fused estimate · blue = Gazebo truth · orange = blower-active segment. White–blue separation measures **true tracking error**; green–blue separation measures **localization error**.
 
