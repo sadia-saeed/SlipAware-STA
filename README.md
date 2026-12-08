@@ -122,6 +122,16 @@ The nominal trace is smooth and completes the figure-eight. The disturbed trace 
 |---|---|
 | ![Hardware nominal estimated trajectory](results/hardware/nominal/trajectory_comparison.png) | ![Hardware disturbed estimated trajectory](results/hardware/disturbed/trajectory_comparison.png) |
 
+**Hardware blower demonstration — 2 min 4 s**
+
+[![Hardware blower test with live RViz fusion dashboard — click to open the full video](results/hardware/disturbed/hardware_blower_preview.gif)](results/hardware/disturbed/final_hardware_with_blower.mp4)
+
+[Watch or download the full hardware blower recording (MP4)](results/hardware/disturbed/final_hardware_with_blower.mp4).
+The animated preview shows a 12-second excerpt at normal speed. The full recording
+shows the physical robot and live RViz dashboard; the numerical results above
+come from the saved CSV runs.
+
+
 Failed, interrupted, and redundant runs are not included here; they were archived locally during cleanup. The curated examples must not be interpreted as a full reliability assessment.
 
 ## Run and visualize
