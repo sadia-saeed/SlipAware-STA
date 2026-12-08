@@ -1,194 +1,147 @@
-# TurtleBot3: Super-Twisting Trajectory Tracking with Slip-Aware Localization
+# TurtleBot3 Trajectory Tracking with Slip-Aware Localization
 
-```mermaid
-flowchart LR
-    R["Figure-eight reference"] --> E["Body-frame tracking errors"]
-    P["Estimated robot pose"] --> E
-    E --> S["Sliding surfaces + super-twisting law"]
-    S --> L["Velocity, wheel-speed and slew limits"]
-    L --> C["/cmd_vel"] --> B["TurtleBot3"]
-    D["External disturbance / wheel slip"] --> B
-    B --> F["Sensor feedback"] --> P
-```
+**Super-Twisting Algorithm (STA) · RF2O LiDAR Odometry · Adaptive EKF · ROS 2 Humble**
 
-This project implements an experimental **super-twisting sliding-mode controller
-(STA)** for TurtleBot3 Burger figure-eight tracking. It addresses two connected
-problems: following a moving reference under disturbances, and maintaining useful
-position feedback when wheel encoders become inaccurate during slip.
+A TurtleBot3 Burger research project for **figure-eight trajectory tracking under external disturbances**. The original STA controller follows the reference path, while a slip-aware localization pipeline helps it retain useful position feedback when wheel encoders become unreliable.
 
-The controller computes longitudinal, lateral and heading errors in the robot
-frame. Its two sliding surfaces drive linear and angular velocity corrections.
-Actuator limits and safety checks surround the original control law. A controller
-cannot correct a position error it cannot observe, so localization is part of the
-tracking system rather than just a plotting tool.
+> **Research prototype — not a certified robot safety system.** The results below are selected completed experiments, not evidence of guaranteed performance across all surfaces, forces, environments, or sensor failures.
 
-**This is research software, not a certified motion or localization system.** The
-saved examples show completed runs; they do not prove robustness under arbitrary
-forces, surfaces, geometry or sensor failures.
-
-## Implementation
+## System overview
 
 ```mermaid
 flowchart TD
-    SIM["Gazebo Classic: robot + real simulated sensors"] --> INPUT["Wheel odometry / IMU / LaserScan"]
-    HW["Real Burger: existing bringup + native sensors"] --> INPUT
-    INPUT --> LOC["RF2O + sensor validation + slip-aware EKF"]
-    LOC --> O["/localization/fused_odom"]
-    O --> STA["Original STA controller at 30 Hz"]
-    STA --> SAFE["Command limits + freshness watchdogs"]
-    SAFE --> CMD["geometry_msgs/Twist on /cmd_vel"]
-    ARM["Hardware only: readiness + explicit operator arming"] --> SAFE
-    LOC -.-> LOG["CSV, JSON, plots and read-only RViz dashboard"]
-    SIM -.-> GT["Gazebo ground truth: offline evaluation only"]
+    W["Wheel odometry + IMU"] --> EKF["Slip-aware EKF"]
+    L["LiDAR scans"] --> RF["RF2O odometry"] --> EKF
+    EKF -->|"Estimated pose: x, y, heading"| STA["Original STA controller"]
+    REF["Figure-eight reference"] --> STA
+    STA --> SAFE["Command limits + safety checks"] --> BOT["TurtleBot3"]
 ```
 
-There are **two independently buildable ROS 2 workspaces**. Each contains the
-`sta_controller` package and vendored `rf2o_laser_odometry` source. Build inside
-one workspace, not at this repository root; source only that workspace's overlay
-in a terminal. The STA equations and figure-eight implementation are shared.
+**In one sentence:** Sensors estimate where the robot is → the EKF reduces the influence of slipping wheels → STA computes the motion command → safety checks limit or stop the command.
 
-| Workspace | Purpose | Launch instructions |
+The controller publishes `geometry_msgs/Twist` to `/cmd_vel`. The finalized localization output is `/localization/fused_odom`. **Gazebo ground truth is used only to evaluate simulation accuracy**, never as a controller or EKF input.
+
+### Why these components?
+
+| Component | Role |
+|---|---|
+| **STA controller** | Tracks the figure-eight using body-frame longitudinal, lateral, and heading errors. |
+| **Wheel encoders** | Provide useful forward-motion information during normal rolling, but can be misleading during slip. |
+| **IMU** | Provides orientation and angular-motion measurements. |
+| **RF2O** | Estimates relative robot movement from consecutive 2D LiDAR scans, independently of wheel travel. |
+| **Slip detector** | Detects persistent wheel–LiDAR motion disagreement and adjusts wheel-measurement confidence. |
+| **Adaptive EKF** | Fuses validated wheel, IMU, and RF2O measurements into a 2D pose estimate. |
+| **Safety layer** | Enforces command limits, freshness checks, and hardware-specific arming/stop requirements. |
+
+### What happens when the wheels slip?
+
+1. **Normal rolling:** Wheel velocity, IMU, and LiDAR motion broadly agree; the EKF uses their available information.
+2. **Suspected slip:** The wheel and RF2O estimates disagree persistently. The detector inflates wheel-motion covariance and relaxes the normal rolling lateral-velocity constraint, so reliable LiDAR measurements have greater relative influence.
+3. **Unsafe localization:** Invalid or stale feedback triggers a latched stop instead of allowing the controller to continue on an untrustworthy pose.
+
+**Important distinction:** RF2O provides *local, relative odometry*, not an absolute position on a saved map. It can drift over time. We therefore use RF2O + EKF for **map-free local tracking**; SLAM/AMCL could be evaluated separately if global, map-based localization is required.
+
+## Repository layout
+
+This repository contains **two independently buildable ROS 2 workspaces**. Each includes the `sta_controller` package and vendored `rf2o_laser_odometry` source.
+
+| Workspace | Use it for | Setup and launch |
 |---|---|---|
-| `Sensor-based-Control_SIM` | Gazebo, configurable physical blower, truth-based evaluation | [Simulation README](Sensor-based-Control_SIM/README.md) |
-| `Sensor_based_Control_HARDWARE` | Native robot sensors, operator-gated tracking and visualization | [Hardware README](Sensor_based_Control_HARDWARE/README.md) |
+| [`Sensor-based-Control_SIM`](Sensor-based-Control_SIM/README.md) | Gazebo Classic, configurable blower, and ground-truth evaluation | [Simulation instructions](Sensor-based-Control_SIM/README.md) |
+| [`Sensor_based_Control_HARDWARE`](Sensor_based_Control_HARDWARE/README.md) | Native TurtleBot3 sensors, readiness checks, supervised tracking, and logging | [Hardware instructions](Sensor_based_Control_HARDWARE/README.md) |
 
-Default STA gains are **`[k11, k12, k21, k22] = [0.12, 0.01, 0.4, 0.03]`**.
-Both trajectory amplitudes are **0.5 m**. The simulation example uses frequency
-**0.13 rad/s** (48.33 s geometric period). The selected hardware examples use the
-cautious **0.08 rad/s** profile (78.54 s), with 0.12 m/s and 0.8 rad/s command caps.
-Initial approach and any final alignment add time beyond the geometric period.
-These are different operating profiles, so their RMSE values are not a controlled
-simulation-versus-hardware benchmark.
+**Build inside the workspace you intend to run**, not at this repository root. Source only that workspace's overlay in the relevant terminal. Do not mix the simulation and hardware installations.
 
-Controller source: [STA equations](Sensor_based_Control_HARDWARE/src/STA_controller/sta_controller/super_twisting.py),
-[reference/controller wrapper](Sensor_based_Control_HARDWARE/src/STA_controller/sta_controller/turtlebot3_controller.py),
-and [sensor adapter](Sensor_based_Control_HARDWARE/src/STA_controller/sta_controller/localization/sensor_adapter.py).
+### Controller settings
 
-## How the EKF is used
+| Setting | Simulation example | Selected hardware examples |
+|---|---|---|
+| Trajectory | Figure-eight | Figure-eight |
+| Amplitudes | 0.5 m × 0.5 m | 0.5 m × 0.5 m |
+| Angular frequency | 0.13 rad/s | 0.08 rad/s |
+| Geometric period | 48.33 s | 78.54 s |
+| STA gains `[k11, k12, k21, k22]` | `[0.12, 0.01, 0.4, 0.03]` | `[0.12, 0.01, 0.4, 0.03]` |
+| Example command caps | See simulation configuration | 0.12 m/s; 0.8 rad/s |
 
-```mermaid
-flowchart LR
-    W["Wheel odometry: forward velocity"] --> A["Validated wheel measurement"]
-    V["Normal rolling: lateral velocity = 0"] --> A
-    SC["LiDAR /scan"] --> RF["Existing RF2O"] --> LP["Validated LiDAR position"]
-    W --> SD["Persistent wheel / LiDAR motion disagreement"]
-    RF --> SD
-    SD --> CV["Hysteresis: inflate wheel-motion covariance during slip"] --> A
-    A --> EKF["robot_localization EKF: 2D"]
-    LP --> EKF
-    IMU["IMU: heading + angular velocity"] --> EKF
-    EKF --> G["Freshness / validity gate"] --> OUT["/localization/fused_odom"]
-    OUT --> STA["STA feedback"]
-```
+Initial approach and final alignment may add time beyond the geometric period. Because the profiles differ, **simulation and hardware RMSE values are not a controlled head-to-head comparison**.
 
-- Wheel **pose and yaw are not fused again** alongside the IMU. The EKF uses
-  wheel forward velocity and a rolling lateral constraint, relaxed on slip.
-- RF2O supplies relative-odometry position updates. Its uncertainty grows with
-  travel; this is not absolute map localization and it can accumulate drift.
-- IMU orientation and gyro measurements are transformed into the base frame.
-  The hardware adapter compares gyro motion over the same interval as LiDAR.
-- A single stationary native-odometry pose initializes the EKF coordinate frame
-  before tracking. There is no ongoing wheel-pose substitution or truth correction.
-- The robot's native odometry publisher owns its TF transform. EKF/RF2O TF
-  publication is disabled to avoid competing `odom` → base transforms.
-- Invalid or stale feedback latches a stop. Hardware keeps explicit arming,
-  receiver-timeout verification and independent emergency-stop requirements.
+**Source code:** [STA equations](Sensor_based_Control_HARDWARE/src/STA_controller/sta_controller/super_twisting.py) · [Controller and reference](Sensor_based_Control_HARDWARE/src/STA_controller/sta_controller/turtlebot3_controller.py) · [Localization sensor adapter](Sensor_based_Control_HARDWARE/src/STA_controller/sta_controller/localization/sensor_adapter.py)
 
-Configuration lives in each workspace's `config/localization.yaml`,
-`config/ekf_localization.yaml` and `config/controller_hardware.yaml` under
-`src/STA_controller`. RF2O exposes no trustworthy matching-quality score here;
-coverage, geometry, motion-consistency and timing checks are conservative checks,
-not proof that every scan match is correct.
+### Localization implementation notes
 
-## Simulation results — two completed examples
+- The EKF uses **wheel forward velocity**, not wheel pose and yaw fused again alongside IMU data. The normal-rolling lateral-velocity constraint is relaxed when slip is suspected.
+- RF2O provides relative-odometry position updates. The estimator accounts for increasing uncertainty with travel; scan coverage, geometry, motion consistency, and timing are checked conservatively.
+- IMU orientation and angular velocity are transformed to the robot base frame. On hardware, gyro motion is compared over the same interval as LiDAR motion.
+- A single stationary native-odometry pose initializes the EKF coordinate frame. There is **no continuous wheel-pose substitution** or ground-truth correction.
+- The native odometry publisher owns its odometry TF. EKF/RF2O TF publishing is disabled to avoid competing `odom → base_link` transforms.
+- Invalid or stale localization latches a stop. Hardware also requires operator arming, receiver-timeout verification, and an independent emergency stop.
 
-These values use **Gazebo ground truth**, aligned once to the odometry origin for
-offline evaluation. Ground truth is not a controller or EKF input.
+See `src/STA_controller/config/localization.yaml`, `ekf_localization.yaml`, and `controller_hardware.yaml` **inside either workspace**. RF2O has no trustworthy native scan-matching quality score in this integration; the checks above do not prove every estimate is correct.
 
-| Saved example | True tracking RMSE | Fused localization RMSE | Final true position error | Reference completed |
+## Results
+
+The tables below summarize **two selected completed simulation runs and two selected completed hardware runs**. They are illustrative examples, not aggregate statistics. Four curated result folders, their original artifacts, configuration snapshots, and provenance are tracked in the [selection manifest](results/manifest.json).
+
+### Gazebo simulation — true position available
+
+Gazebo ground truth is aligned once to the odometry origin **for offline evaluation only**.
+
+| Experiment | True tracking RMSE | Fused localization RMSE | Final true position error | Reference completed |
 |---|---:|---:|---:|---|
-| [Without blower](results/simulation/nominal) | 22.9 mm | 21.8 mm | 29.5 mm | Yes |
-| [With blower](results/simulation/blower) | 54.2 mm | 24.4 mm | 31.2 mm | Yes |
+| [No blower](results/simulation/nominal) | **22.9 mm** | 21.8 mm | 29.5 mm | Yes |
+| [3.2 N blower](results/simulation/blower) | **54.2 mm** | 24.4 mm | 31.2 mm | Yes |
 
-The blower example applies an **uncalibrated equivalent 3.2 N** force at the
-center of mass, in body −X, from tracking seconds **2–12**. True tracking RMSE is
-**113.8 mm during forcing** and **21.1 mm afterward**, with a **197.5 mm peak**.
-The saved evaluator records recovery under its 50 mm / 1 s confirmation criterion
-and the final error is below 50 mm. This selected example does not imply that all
-runs or stronger forces recover reliably.
+The blower experiment used an **uncalibrated equivalent 3.2 N** force at the robot's center of mass, directed along body −X from **2 to 12 seconds** of tracking. True tracking RMSE was **113.8 mm during forcing** and **21.1 mm afterward**, with a **197.5 mm peak**. The saved evaluator reported recovery under a 50 mm / 1 s confirmation criterion. This does **not** establish reliable recovery for other runs or stronger forces.
 
-| Without blower | With blower |
+| No blower | 3.2 N blower |
 |---|---|
 | ![Simulation without blower](results/simulation/nominal/trajectory_comparison.png) | ![Simulation with blower](results/simulation/blower/trajectory_comparison.png) |
 
-**Dashed white:** desired path. **Green:** fused estimated path. **Blue:** actual
-Gazebo path. **Orange:** blower-active segment. Blue-to-white separation is true
-tracking error; green-to-blue separation is localization error.
+**Plot legend:** dashed white = desired path · green = fused estimate · blue = Gazebo truth · orange = blower-active segment. White–blue separation measures **true tracking error**; green–blue separation measures **localization error**.
 
-The same two simulation runs also include the saved encoder/RF2O diagnostics:
-[blower localization-error comparison](results/simulation/blower/localization_errors.png),
-[blower velocity/slip comparison](results/simulation/blower/velocity_slip.png),
-[nominal localization errors](results/simulation/nominal/localization_errors.png), and
-[nominal velocity/slip](results/simulation/nominal/velocity_slip.png).
-These are additional views of the selected runs, not additional experiments.
+Additional diagnostics: [nominal localization errors](results/simulation/nominal/localization_errors.png) · [nominal velocity/slip](results/simulation/nominal/velocity_slip.png) · [blower localization errors](results/simulation/blower/localization_errors.png) · [blower velocity/slip](results/simulation/blower/velocity_slip.png).
 
-## Hardware results — two completed examples
+### Real TurtleBot3 — estimated position only
 
-These are recorded robot trials, not simulations. **All hardware errors below
-are relative to the fused estimate.** No motion-capture or other independent
-position ground truth was recorded, so they are not measured true tracking or
-localization accuracy.
+**No independent physical ground truth was recorded.** The errors below are calculated **against the fused pose estimate**, not measured true tracking or localization accuracy.
 
-| Saved example | Estimated tracking RMSE | Estimated final error | Reference completed |
+| Recorded run | Estimated tracking RMSE | Estimated final error | Reference completed |
 |---|---:|---:|---|
-| [Nominal-like run](results/hardware/nominal) | 14.4 mm | 20.1 mm | Yes |
-| [Disturbed run / likely manual blower](results/hardware/disturbed) | 65.3 mm | 22.5 mm | Yes |
+| [Nominal-like run](results/hardware/nominal) | **14.4 mm** | 20.1 mm | Yes |
+| [Disturbed run (possible manual blower)](results/hardware/disturbed) | **65.3 mm** | 22.5 mm | Yes |
 
-The nominal trace is smooth and follows the complete figure-eight. The disturbed
-trace contains a clear excursion in the upper-left loop, then returns toward the
-reference and completes. The selected run IDs are `hardware_20261208_170128` and
-`hardware_20261208_171001`. The user recalls the latest run as a blower trial, but
-**blower state, force and timing were not instrumented**. These condition labels
-are inferred from that recollection and the inspected plots/CSVs; the plot alone
-cannot establish the physical cause of the excursion or true physical recovery.
+The nominal trace is smooth and completes the figure-eight. The disturbed trace includes an excursion in the upper-left loop, then returns toward the estimated reference. The recorded IDs are `hardware_20261208_170128` and `hardware_20261208_171001`.
+
+**Disturbance caveat:** A manual blower was recalled for the later run, but blower state, force, and timing were **not instrumented**. The plots alone cannot identify the cause of the excursion or establish true physical recovery.
 
 | Nominal-like run | Disturbed run |
 |---|---|
 | ![Hardware nominal estimated trajectory](results/hardware/nominal/trajectory_comparison.png) | ![Hardware disturbed estimated trajectory](results/hardware/disturbed/trajectory_comparison.png) |
 
-Exactly **four curated run folders** are included. Each contains the original
-CSV, metrics/status and trajectory image, a portable configuration snapshot and
-source provenance. [The selection manifest](results/manifest.json) records the
-original run IDs and artifact hashes. Failed, interrupted and redundant runs are
-not included in this repository; they were archived locally during cleanup.
-These examples are not aggregate test statistics or a blanket hardware-readiness claim.
+Failed, interrupted, and redundant runs are not included here; they were archived locally during cleanup. The curated examples must not be interpreted as a full reliability assessment.
 
-## Launching and visualization
+## Run and visualize
 
-- **Run Gazebo, change blower force, or inspect simulation truth:**
-  [simulation launch commands](Sensor-based-Control_SIM/README.md).
-- **Start native localization, perform disarmed checks, calibrate, arm tracking,
-  select gains and export results:** [hardware launch commands](Sensor_based_Control_HARDWARE/README.md).
-- **See the method in RViz:** the hardware dashboard shows the live sensor →
-  RF2O/slip/EKF → STA pipeline, source rates, uncertainty, velocity disagreement
-  and actual wheel-input covariance. The same read-only dashboard is available
-  in simulation with `use_sim_time:=true`. Both launch READMEs give Terminal 3 commands.
+Start from the README corresponding to your environment:
 
-![Read-only method-dashboard layout](assets/method_dashboard_preview.png)
+- **Simulation:** [Gazebo launch, blower configuration, ground-truth evaluation, and plots](Sensor-based-Control_SIM/README.md).
+- **Real robot:** [Native localization, disarmed readiness checks, calibration, operator-gated tracking, gains, and export](Sensor_based_Control_HARDWARE/README.md).
 
-*UI illustration from a separate saved recording (`20261207_201035`), not an
-additional benchmark case. The left panel includes encoder and RF2O paths; the
-right panels show their speed agreement and the recorded wheel covariance.
-A missing raw-scan recording is shown as “Waiting for data”, not fabricated.*
+The read-only RViz method dashboard displays sensor activity, RF2O/wheel motion agreement, slip/uncertainty information, and the wheel-input covariance used by the EKF. It is also available in simulation with `use_sim_time:=true`.
 
-The dashboard publishes visualization markers only. It does not publish velocity
-commands, tune gains, reset localization or start the robot. Physical-scene RViz
-remains separate from the method dashboard; hardware views contain no Gazebo truth.
+![Read-only method-dashboard preview](assets/method_dashboard_preview.png)
 
-## License and upstream code
+*Dashboard illustration from a separate saved recording (`20261207_201035`), **not** an additional benchmark. A missing raw-scan recording is shown as “Waiting for data”.*
 
-The original STA package declares Apache-2.0; see [LICENSE](LICENSE). Vendored
-**MAPIRlab RF2O** retains its own **GPL-3.0** license, notices and upstream README
-inside each workspace. The upstream revision is recorded in `UPSTREAM_REVISION`.
-The EKF is supplied by the external `robot_localization` package. Third-party
-licenses are retained and are not replaced by this repository's license.
+The dashboard **does not** publish motion commands, change gains, reset localization, or start the robot. Real-hardware views do not contain Gazebo ground truth.
+
+## Safety and scope
+
+- Physical tracking requires supervised setup, verified sensor timing/TF, explicit operator arming, an independent emergency stop, and receiver-side command timeout protection.
+- A complete reference period is **not the same as perfect physical tracking or disturbance rejection**.
+- The EKF improves observability under some slip conditions; it cannot overcome insufficient traction or motor authority.
+- Localization can still fail if LiDAR geometry is poor, scan matching is unreliable, or measurements become stale.
+
+## License and acknowledgments
+
+The original STA package declares **Apache-2.0**; see [LICENSE](LICENSE). Vendored **MAPIRlab RF2O** retains its own **GPL-3.0** license, notices, and upstream README in each workspace; the pinned upstream revision is recorded in `UPSTREAM_REVISION`. The EKF comes from the external ROS 2 `robot_localization` package. Third-party license obligations remain in effect.
