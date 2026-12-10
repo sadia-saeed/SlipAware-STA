@@ -4,6 +4,30 @@
 
 A TurtleBot3 Burger research project for **figure-eight trajectory tracking under external disturbances**. The original STA controller follows the reference path, while a slip-aware localization pipeline helps it retain useful position feedback when wheel encoders become unreliable.
 
+## Super-Twisting Controller (STA)
+
+The trajectory-tracking controller follows [Rochel et al. (2022)](https://doi.org/10.1016/j.conengprac.2022.105078),
+who applied the Super-Twisting Algorithm to an uncertain unicycle robot.
+It combines a desired reference trajectory with the estimated robot pose
+supplied by the localization system. Longitudinal, lateral and heading errors
+are expressed in the robot frame, then combined into two sliding surfaces.
+The Super-Twisting law generates correction terms that are combined with
+reference velocities to obtain linear and angular velocity commands. These
+commands pass through the existing actuator limits and safety checks before
+publication on `/cmd_vel`.
+
+```mermaid
+flowchart TD
+    REF["Desired Trajectory"] --> ERR["Body-Frame Tracking Errors"]
+    POSE["Estimated Robot Pose"] --> ERR
+    ERR --> SURF["Two Sliding Surfaces"]
+    SURF --> STA["Super-Twisting Control Law"]
+    STA --> CMD["Linear and Angular Velocity"]
+    CMD --> ROBOT["/cmd_vel → TurtleBot3"]
+```
+
+**Detailed formulation:** [STA Controller — Mathematical Model and Control Design](docs/STA_CONTROLLER.md)
+
 ## System overview
 
 ```mermaid
