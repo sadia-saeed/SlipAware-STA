@@ -98,7 +98,7 @@ robot; positive $e_2$ places it to the robot's left.
 
 `tracking_errors(pose, reference)` implements these expressions.
 `wrap_angle` represents the heading difference with
-$\operatorname{atan2}(\sin e_3,\cos e_3)$, avoiding a numerical $2\pi$ jump in
+$\mathrm{atan2}(\sin e_3,\cos e_3)$, avoiding a numerical $2\pi$ jump in
 the represented error. This principal-angle convention is an implementation
 detail; it does not establish a global heading-convergence guarantee.
 
@@ -128,7 +128,7 @@ $$
 f(e_2)=
 \begin{cases}
 -\delta_2e_2,&|e_2|\le\delta_1/\delta_2,\\
--\delta_1\operatorname{sgn}(e_2),&|e_2|>\delta_1/\delta_2.
+-\delta_1\mathrm{sgn}(e_2),&|e_2|>\delta_1/\delta_2.
 \end{cases}
 $$
 
@@ -137,7 +137,7 @@ The explicit value at zero avoids evaluating $1/|e_2|$ there. In the code,
 `lateral_function(e2, delta1, delta2)` computes the equivalent expression
 
 $$
-f(e_2)=-\operatorname{clip}(\delta_2e_2,-\delta_1,\delta_1).
+f(e_2)=-\mathrm{clip}(\delta_2e_2,-\delta_1,\delta_1).
 $$
 
 A unicycle has three tracking errors but only two independent velocity
@@ -151,9 +151,9 @@ range; they do not replace the remaining stability-design conditions.
 For each channel $i\in\{1,2\}$,
 
 $$
-u_i=-k_{i1}|\sigma_i|^{1/2}\operatorname{sgn}(\sigma_i)+z_i,
+u_i=-k_{i1}|\sigma_i|^{1/2}\mathrm{sgn}(\sigma_i)+z_i,
 \qquad
-\dot z_i=-k_{i2}\operatorname{sgn}(\sigma_i).
+\dot z_i=-k_{i2}\mathrm{sgn}(\sigma_i).
 $$
 
 The gains $k_{i1},k_{i2}$ are strictly positive. The square-root term reacts to
@@ -172,7 +172,7 @@ $\Delta t_k$. It first computes $u_i[k]$ using the existing state $z_i[k]$,
 then stores
 
 $$
-z_i[k+1]=z_i[k]-k_{i2}\operatorname{sgn}(\sigma_i[k])\Delta t_k.
+z_i[k+1]=z_i[k]-k_{i2}\mathrm{sgn}(\sigma_i[k])\Delta t_k.
 $$
 
 The source uses `sign(0)=0` and initializes both states to zero in
